@@ -1,0 +1,59 @@
+<%- include("partials/header.ejs") %>
+	       <!-- Begin Content -->
+
+
+	        <h1>Products</h1>
+	        
+	        <section id="thumbnails">
+		        <article class="itemthumbnail">
+		        	<a href=""><img src="images/mandolin.jpg" alt="Mandolin" /></a>
+				</article>
+	        	
+	    	    <article class="itemthumbnail">
+					<a href=""><img src="images/Trombone.jpg" alt="Trombone" /></a>
+				</article>
+
+	    	    <article class="itemthumbnail">
+					<a href=""><img src="images/DRUM.jpg" alt="Drum" /></a>
+				</article>
+
+	    	    <article class="itemthumbnail">
+					<a href=""><img src="images/Kazoo.jpg" alt="Kazoo" /></a>
+				</article>
+
+	    	    <article class="itemthumbnail">
+					<a href=""><img src="images/musicbooks.jpg" alt="Music Books" /></a>
+				</article>
+
+	<div class="clear"></div>
+			<hr />
+				<p>&nbsp;</p>
+				<div id="details">
+	        		  <img src="images/mandolin.jpg" alt="Mandolin" />
+
+    		      <article class="itemdetails">
+					<h2>Mandolin</h2>
+					<p>This is a mandolin. It is fun to play.</p>
+				  
+					  <h3>Specs:</h3>
+					  <ul>
+					  	<li>36" bow</li>	
+					  	<li>8 strings</li>	
+					  	<li>Solid oak construction</li>	
+					  </ul>
+				  </article>
+				</div>
+
+			</section>
+
+	<div class="clear"></div>
+    <!-- End Content -->
+  </section>
+</section>
+
+<script>
+    /* product class in main.js */
+    var mandolin = new product("Mandolin", "36\"", 379.99);
+    var drum = new product("Drum", "32\"", 129.99);
+</script>
+<%- include("partials/footer.ejs") %>

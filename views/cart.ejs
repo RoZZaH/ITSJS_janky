@@ -1,0 +1,207 @@
+<%- include("partials/header.ejs") %>
+
+<h1>Shopping Cart</h1>
+
+        <!-- var string incMsg-->
+        <script>document.write(incMsg);</script>
+	        
+            <section id="cart_items">
+                <article class="item">
+                    <div class="itemdesc" style="text-align: center;">
+                        <h2>Description</h2>
+                    </div>
+
+                    <div class="itemquantity">
+                        <h2>Quantity</h2>
+                    </div>
+
+                    <div class="itemprice">
+                        <h2>Price</h2>
+                    </div>
+                    <div class="itemtotal">
+                        <h2>Total</h2>
+                    </div>
+                </article>
+
+                <div class="clear"></div>
+                <hr />
+                <article class="item">
+                    <div class="itemdesc">
+                        <div class="itemthumb">
+                            <a href="products.htm"><img src="images/mandolin.jpg" alt="Mandolin" /></a>
+                        </div>
+                        <p>Mandolin</p>
+                    </div>
+
+                    <div class="itemquantity">
+                        <p>
+                            <input type="text" value="1" id="manqty"> <br/>
+                            <button id="manqtyadd" onclick="javascript: document.getElementById('manqty').value++;">+</button>
+                            <button id="manqtysubtract" onclick="javascript: document.getElementById('manqty').value--;">-</button>  
+                            <button id="manqtyzero" onclick="javascript: document.getElementById('manqty').value = null; //now null from value=0">Clear</button>
+                            <button id="manqtyfive" onclick="addFive('manqty')">Add Five</button>
+
+                        </p>
+                        </div>
+
+                    <div class="itemprice">
+                        <p id="manprice">379.99</p>
+                    </div>
+                    <div class="itemtotal">
+                        <p id="mantotal">379.99</p>
+                    </div>
+                </article>
+
+
+                <div class="clear"></div>
+                <hr />
+                <article class="item">
+                    <div class="itemdesc">
+                        <div class="itemthumb">
+                            <a href="products.htm"><img src="images/DRUM.jpg" alt="Drum" /></a>
+                        </div>
+                        <p>Drum set 32" steel</p>
+                    </div>
+
+                    <div class="itemquantity">
+                        <p><input type="text" value="1"></p>
+                    </div>
+
+                    <div class="itemprice">
+                        <p>129.99</p>
+                    </div>
+                    <div class="itemtotal">
+                        <p id="drumtotal">129.99</p> // id of a property of a html element, innerhtml is a property as well
+                    </div>
+                </article>
+
+                <div class="clear"></div>
+                <hr />
+                <article class="item">
+                    <div class="itemdesc">
+                        <div class="itemthumb">
+                            <a href="products.htm"><img src="images/Trombone.jpg" alt="Trombone" /></a>
+                        </div>
+                        <p>Trombone</p>
+                    </div>
+
+                    <div class="itemquantity">
+                        <p><input type="text" value="1"></p>
+                    </div>
+
+                    <div class="itemprice">
+                        <p>299.99</p>
+                    </div>
+                    <div class="itemtotal">
+                        <p id="tromtotal">299.99</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <div class="clear"></div>
+            <hr />
+
+            <section>
+                <article class="item">
+                    <div class="itemdesc">
+                        <p>&nbsp;</p>
+                    </div>
+
+                    <div class="itemquantity">
+                        <p>&nbsp;</p>
+                    </div>
+                    <div class="itemprice" style="text-align: right;">
+                        <p>Subtotal:</p>
+                        <p>Sales Tax:</p>
+                        <p>Discount</p>
+                        <h2 style="margin-top: 0;">Total:</h2>
+                    </div>
+
+                    <div class="itemtotal">
+                        <p id="subtotal">&nbsp;</p> // subtotal is a property of a html ELEMENT, innerhtml is a property of a html ELEMENT, document is an OBJECT
+                        <p id="salestax">&nbsp;</p>
+                        <p id="discount">10.00</p>
+                        <p>________</p>
+                        <h2 style="margin-top: 0;" id="grandtotal">&nbsp;</h2>
+                    </div>
+                </article>
+                <div class="clear"></div>
+                <article class="item">
+                    <div class="itemdesc">
+                        <p>&nbsp;</p>
+                    </div>
+
+                    <div class="order_buttons">
+                        <p><input type="button" class="buttons" value="Update Cart"
+                            onclick="javascript: document.getElementById('subtotal').innerHTML // Document is an OBJECT, subtotal is a property of a html ELEMENT                            =
+                            // parseFloat most common data conversion INPUT field, elements are actually OBJECTs
+                            // typeof(document.getElementById('mantotal').innerHTML) = object
+                            parseFloat(document.getElementById('mantotal').innerHTML) +
+                            parseFloat(document.getElementById('drumtotal').innerHTML) +
+                            parseFloat(document.getElementById('tromtotal').innerHTML)
+                            ;
+                            // debugger;
+                            document.getElementById('salestax').innerHTML
+                            =
+                            (parseFloat(document.getElementById('subtotal').innerHTML) * salesTaxRate)
+                            .toFixed(2) // converted to flaoting decimal with 2 decimal places
+                            ;
+                            document.getElementById('grandtotal').innerHTML
+                            = '$ ' + // js no built-in currency formatting
+                            (parseFloat(document.getElementById('subtotal').innerHTML) +
+                            parseFloat(document.getElementById('salestax').innerHTML) -
+                            //parseFloat(document.getElementById('discount').innerHTML)
+                            discount // new var in script below
+                            )
+                            .toFixed(2) // a method of the number object
+                            ;"
+                            /></p>
+                        <p><input type="button" class="buttons" value="Checkout" onclick="openCheckOut()"></p>
+                        <p><input type="button" class="buttons" value="Close Checkout" onclick="closeCheckout()"></p>
+                    </div>
+
+                </article>
+
+            </section>
+
+	<div class="clear"></div>
+
+<!-- End Content -->
+
+
+	   </section>
+   </section>
+    <script>
+        discount = 10; // number Number.IsInteger(discount) = true; both declared + initialized
+        var subtotal; // undefined - var variable not object;
+        var grandtotal; // declared but not initialized; typeof(grandtotal) = undefined
+        checkoutExists = false; // boolean
+
+        function addFive(qty) {
+            var newQty = parseInt(document.getElementById(qty).value);
+            newQty += 5;
+            document.getElementById(qty).value = newQty;
+        }
+        function openCheckOut(){
+            if(checkoutExists == false){
+                checkWin = window.open("checkout.htm", "", "width=300, height=300");
+            }
+            checkoutExists = true;
+        }
+        function closeCheckOut(){
+            if(checkoutExists == true){
+            checkWin.close();
+            }
+            checkoutExists = false;
+        }
+        function welcome(){
+            yourName = prompt("Enter your name");
+            if(confirm("Is your name correct?") == true)
+            {
+             alert("Welcome, " + yourName);   
+            }
+        }
+        
+    </script>
+<%- include("partials/footer.ejs") %>

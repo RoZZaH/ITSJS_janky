@@ -1,0 +1,45 @@
+<%- include("partials/header.ejs") %>
+	        <h1>Soundproofing</h1>
+	        
+	        <section id="thumbnails">
+				<div id="details">
+	        		  <img src="images/soundproofing.jpg" alt="Soundproofing materials" />
+
+    		      <article class="itemdetails">
+					<h2>Soundproofing Calculator</h2>
+					<p>It's important to make sure you use the correct amount of soundproofing when designing and building a studio. Not only does correct soundproofing keep your neighbors happy, it keeps unwanted external sounds from creeping into your recordings. Our handy soundproofing calculator can help you determine how much soundproofing material you need to install for maximum recording quality.</p>
+					  <p>&nbsp;</p>
+					
+					  <p>Enter the square footage: <input type="text" id="sqft"> 
+                        <input type="button" class="buttons" value="Calculate"
+                        onclick="javascript: document.getElementById('sqftNeeded').innerHTML=
+                        'You will need ' + parseInt(document.getElementById('sqft').value / 25 +1) + ' pieces.';
+                        document.getElementById('sqftRemaining').innerHTML=
+                        'The last piece will have ' + parseInt(document.getElementById('sqft').value % 25 ) 
+                        + ' square feet used.';
+                        // This has been a modulus example.
+                        /*
+                            Eventually this will be cleaned up
+                            as it's not very clean right now.
+                        */
+                        "></p>
+                    <br/>
+                    <p id="sqftNeeded"></p>
+                    <p id="sqftRemaining"></p>
+				  </article>
+				</div>
+
+			</section>
+
+	<div class="clear"></div>
+
+        	
+
+    <!-- InstanceEndEditable -->
+
+<!-- End Content -->
+
+
+	   </section>
+   </section>
+<%- include("partials/footer.ejs") %>

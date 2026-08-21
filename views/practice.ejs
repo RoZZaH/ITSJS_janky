@@ -1,0 +1,95 @@
+<%- include("partials/header.ejs") %>
+ <h1>Guitar Lessons</h1>
+            <p>We have a comprehensive 20-hour series on learning to play the guitar.</p>
+            <p>
+                Enter the number of hours per week you can dedicate to learning:
+                <input type="number" id="practiceHours" name="Practice Hours:"
+                       onchange="getPracticeHours();" />
+            </p>
+            <p id="practiceWeeks">&nbsp;</p>
+            <!-- Date and time Object (Current date prev created) -->
+             <p id="practiceDetails">&nbsp;</p>
+
+        </section>
+    </section>
+<script language="JavaScript">
+    /*
+    function getPracticeHours() {
+        try {
+        document.getElementByID('practiceWeeks').innerHTML =
+        'It will take you ' + 20 / parseInt(document.getElementById('practiceHours').value) +
+        ' weeks to finish this program';
+        } catch(error) {
+            alert("Error: " + error.message);
+
+        } finally {
+            document.getElementById('practiceWeeks').innerHTML
+            += '<br/>We look forward to seeing you!';
+        }
+        } */
+    // Date and time Object (Current date prev created)
+            var lessonStartDate = new Date("September 7, 2026 6:00 PM");
+            // Lesson End Date (Add + Subtracting Dates)
+            var lessonEndDate = new Date(lessonStartDate);
+            lessonEndDate.setDate(lessonEndDate.getDate() + 56); // add 56 days to start date
+            var today = new Date();
+            // Lesson End Date
+            var daysUntilStart = parseInt((lessonStartDate - today) / (1000 * 60 * 60 * 24)); // milliseconds to days; 86400000 = 1 day (86.4M)
+
+
+    "use strict";
+    function getPracticeHours() {
+        /* try { // if hourEntered is string, returns NaN
+        var hoursEntered = parseInt(document.getElementById('practiceHours').value);
+        document.getElementById('practiceWeeks').innerHTML =
+            'It will take you ' + 20 / hoursEntered +
+            ' weeks to finish this program';
+        } catch(error) {
+            alert("Error: " + error.message);
+        } finally {
+            document.getElementById('practiceWeeks').innerHTML
+            += '<br/>We look forward to seeing you!';
+        } */
+        try // string operators
+        {
+            var hoursEntered = parseInt(document.getElementById('practiceHours').value)
+            var msg1 = 'It will take you '
+            var msg2 = (20 / hoursEntered).toFixed(1); // toPrecision(3) e.g. 10.0 || 6.67
+            var msg3 = ' weeks to finish this program.'
+            var msg4 = 'Can you do '
+            var msg5 = hoursEntered
+            var msg6 = ' per week for '
+            var msg7 = " weeks? Or is this just a \"dream?\"" // double quotes inside double quotes must be escaped with backslash
+
+            document.getElementById('practiceWeeks').innerHTML =
+                // put concat here
+                msg1.concat(msg2, msg3)
+                + '<br />' 
+                + msg4.concat(msg5, msg6, msg2, msg7);
+
+            var currentDate = new Date();
+            document.getElementById('practiceWeeks').innerHTML += '<br />' 
+                + currentDate.toLocaleString('en-GB');
+            /* Date and Time Object 
+            document.getElementById('practiceDetails').innerHTML =
+                'New classes start on '
+                + lessonStartDate.getMonth() + ' ' // zero-indexed month
+                + lessonStartDate.getDate() + '.' ; // day of month  */
+            monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            document.getElementById('practiceDetails').innerHTML =
+                'New classes start on '
+                // + monthNames[lessonStartDate.getMonth()] + ' '
+                + lessonStartDate.toLocaleString('en-GB', { month: 'long' }) + ' '
+                + lessonStartDate.getDate() + // '.' ;
+                // add + subtract dates
+                ',' + daysUntilStart + ' days from now.' 
+                + '<br/>Lessons end on ' + lessonEndDate.toLocaleDateString('en-GB');
+        }
+        catch(error)
+        {
+            alert("Error: " + error.description);
+        }
+    }
+</script>
+<%- include("partials/footer.ejs") %>
