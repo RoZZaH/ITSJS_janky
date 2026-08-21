@@ -1,5 +1,5 @@
 ﻿const salesTaxRate = 0.075;
-// var string
+// var string - Global Scope as declared without var keyword
 incMsg = "This site is under construction and will be fully functional soon.";
 
 // Product Object
