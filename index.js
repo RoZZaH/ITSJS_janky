@@ -35,6 +35,11 @@ app.get("/products", (req,res) =>
     res.render("products.ejs");
 });
 
+app.get("/jukebox", (req,res) =>
+{
+    res.render("jukebox.ejs");
+});
+
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });

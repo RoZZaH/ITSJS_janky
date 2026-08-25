@@ -1,0 +1,42 @@
+<%- include("partials/header.ejs") %>
+
+
+  
+	        <h1>Video Jukebox</h1>
+	        
+            
+          <p>Will you hear the blues? Or something happy?
+            Every time you load this page, you'll get one of these two videos.
+          </p>
+        	<video id="VideoJukebox" width="640" height="480" controls>
+                Your browser does not support the video tag.
+            </video>
+
+    <!-- InstanceEndEditable -->
+
+<!-- End Content -->
+
+
+	   </section>
+   </section>
+<script>
+ function loadJukebox() {
+    // Select the video element properly
+    var VideoJukebox = document.getElementById("VideoJukebox");
+    var videoNumber = Math.floor(Math.random() * 2); // Generates 0 or 1
+    
+    if (videoNumber == 0) {
+      VideoJukebox.src = "videos/Blues.mp4";
+    } else {
+      VideoJukebox.src = "videos/Happy.mp4";
+    }
+    
+    // Force the browser to load and prepare the new video file
+    VideoJukebox.load();
+  }
+
+  // Ensure the function runs when the page loads
+  window.onload = loadJukebox;
+</script>
+
+<%- include("partials/footer.ejs") %>

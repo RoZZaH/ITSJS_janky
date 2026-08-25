@@ -24,22 +24,35 @@
                         */
                         "></p>
                     <br/>
-                    <p id="sqftNeeded"></p>
-                    <p id="sqftRemaining"></p>
+                    <!-- <p id="sqftNeeded"></p>
+                    <p id="sqftRemaining"></p> -->
+                    <p id="sqftneeded"></p>
+                    <p id="sqftremaining"></p>
+                      <p>Need to know some square footage calculations? 
+                      Enter a side length and click square footage to get the total area. 
+                      Or, enter an area and click side to get a side length.</p>
+                      <p><input id="toMeasure" />
+                      <button class="buttons" value="square footage" id="squareFootage" onclick="getSquareFootage();">Square Footage</button>
+                      <button class="buttons" value="side" id="squareFootage" onclick="getSide();">Side</button>
+                      </p>
+                    <p id="toMeasureResult"></p>
 				  </article>
 				</div>
 
 			</section>
 
 	<div class="clear"></div>
-
-        	
-
-    <!-- InstanceEndEditable -->
-
 <!-- End Content -->
-
-
 	   </section>
    </section>
+<script>
+    function getSquareFootage() {
+        document.getElementById('toMeasureResult').innerHTML =
+            'Square Feet: '+ Math.pow(parseInt(document.getElementById('toMeasure').value), 2);
+    }
+    function getSide() {
+        document.getElementById('toMeasureResult').innerHTML =
+            'Side length: ' + Math.sqrt(parseInt(document.getElementById('toMeasure').value));
+    }
+</script>
 <%- include("partials/footer.ejs") %>

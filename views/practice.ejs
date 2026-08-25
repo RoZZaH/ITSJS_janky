@@ -52,9 +52,9 @@
         } */
         try // string operators
         {
-            var hoursEntered = parseInt(document.getElementById('practiceHours').value)
+            var hoursEntered = Math.abs(parseInt(document.getElementById('practiceHours').value))
             var msg1 = 'It will take you '
-            var msg2 = (20 / hoursEntered).toFixed(1); // toPrecision(3) e.g. 10.0 || 6.67
+            var msg2 = Math.ceil(20 / hoursEntered) //change from Math.round to ceil //.toFixed(1); // toPrecision(3) e.g. 10.0 || 6.67
             var msg3 = ' weeks to finish this program.'
             var msg4 = 'Can you do '
             var msg5 = hoursEntered
