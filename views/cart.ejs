@@ -64,7 +64,13 @@
                     </div>
 
                     <div class="itemquantity">
-                        <p><input type="text" value="1"></p>
+                       <p>
+                            <input type="text" value="1" id="drumqty"> <br/>
+                            <button id="manqtyadd" onclick="addOne('drumqty');">+</button>
+                            <button id="manqtysubtract" onclick="minusOne('drumqty');">-</button>  
+                            <button id="manqtyzero" onclick="javascript: document.getElementById('drumqty').value = null; //now null from value=0">Clear</button>
+                            <button id="manqtyfive" onclick="addFive('drumqty')">Add Five</button>
+                        </p>
                     </div>
 
                     <div class="itemprice">
@@ -180,12 +186,36 @@
         var grandtotal; // declared but not initialized; typeof(grandtotal) = undefined
         checkoutExists = false; // boolean
 
-        function addFive(qty) {
+        // Reusable Code
+        function addOne(fieldQty){
+            var qty = document.getElementById(fieldQty).value;
+            if (qty == null){
+                qty = 1;
+            } else {
+                qty++;
+            }
+            // ONLY POS+ Numbers
+            document.getElementById(fieldQty).value = qty;
+        }
+        function minusOne(fieldQty){
+            var qty = document.getElementById(fieldQty).value;
+            if (qty == null){
+                qty = 0;
+            }else{
+                qty--;
+            }
+            document.getElementById(fieldQty).value = qty;
+        }
+        function addFive(qty) { // passes the instrument qty
             var newQty = parseInt(document.getElementById(qty).value);
-            newQty += 5;
+            if (qty == null){
+                qty = 5;
+            } else {
+                newQty += 5; //qty local scope not available in console
+            }
             document.getElementById(qty).value = newQty;
         }
-        function openCheckOut(){
+        function openCheckOut(){ // no existing object => no parameter required
             if(checkoutExists == false){
                 checkWin = window.open("checkout.htm", "", "width=300, height=300");
             }
