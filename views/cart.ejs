@@ -163,10 +163,12 @@
                             .toFixed(2) // a method of the number object
                             ;
                             showMinMax(); // calls a second function
-                            /></p>
+                            showSpecialDiscount();// Switch  
+                            "/></p>
                         <p><input type="button" class="buttons" value="Checkout" onclick="openCheckOut()"></p>
-                        <p><input type="button" class="buttons" value="Close Checkout" onclick="closeCheckout()"></p>
+                        <p><input type="button" class="buttons" value="Close Checkout" onclick="closeCheckOut()"></p>
                         <p id="minmax">&nbsp;</p>
+                        <p id="specialDiscount">&nbsp;</p>
                     </div>
 
                 </article>
@@ -216,6 +218,7 @@
             document.getElementById(qty).value = newQty;
         }
         function openCheckOut(){ // no existing object => no parameter required
+            // IF statement condition in brackets, action to take in curly-brackets
             if(checkoutExists == false){
                 checkWin = window.open("checkout.htm", "", "width=300, height=300");
             }
@@ -247,6 +250,25 @@
             + minprice
             + "<br/>The maximum price is: "
             + maxprice;
+        }
+
+        function showSpecialDiscount(){
+            var today = new Date();
+            var msg = document.getElementById('specialDiscount');
+            switch(today.getDate()){
+                case 1:
+                    msg.innerHTML = 'First day of the month. 10% off or all orders today';
+                    break; // exit on this match defalt behaviour is to continue
+                case 7:
+                    msg.innerHTML = 'Today is the lucky 7th. 7% off of all orders today';
+                    break;
+                case 15:
+                    msg.innerHTML = "It's the hump day of the month. 15% off of all orders today";
+                    break;
+                default:
+                    msg.innerHTML = 'Keep checking back for specials.'
+
+            }
         }
         
     </script>
