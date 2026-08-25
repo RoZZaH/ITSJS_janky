@@ -21,8 +21,9 @@
 				  </article>
 
 			  <article class="threecol1">
-				  <p><input type="checkbox" title="Papps mute"> Papps mute</p>
-				  <p><input type="checkbox" title="Felt strips"> Felt strips</p>
+					<!-- add if to papps for AND/OR -->
+				  <p><input type="checkbox" title="Papps mute" id="pappsMute" /> Papps mute</p>
+				  <p><input type="checkbox" title="Felt strips" /> Felt strips</p>
 				  </article>
 
 			  <article class="threecol1">
@@ -54,7 +55,8 @@
     //alert("This page is under construction. Please check back later for more information.");
 	 tuningList =["Tuning Lever", "Tuning Fork"]; // Initialized array
 	 fieldTotals = []; // declared but un-initialized array
-     function updateList() {
+     /* changed to show AND / OR
+	    function updateList() {
 		//tuningList.sort(); // sort array alphabetically; reenage for alert
         // document.getElementById('tuningList').innerHTML = tuningList;
 
@@ -66,7 +68,19 @@
 		// as previous
 		document.getElementById('tuningList').innerHTML += "<br /> A tuning lever and tuning fork is a must-have for any tuning kit.";
 		alert("The first item in this array is " + tuningList[0]);
-     }
+     } */
+	function updateList() {
+		if(
+		document.getElementById('wedgeMute').checked 
+		|| //&& 
+		document.getElementById('pappsMute').checked
+		){
+			//document.getElementById('tuningList').innerHTML = "You selected both mutes.";
+			document.getElementById('tuningList').innerHTML = "You selected one or more mutes.";
+		} else {
+			document.getElementById('tuningList').innerHTML = "";
+		}
+	}
 	 // MUTLI DIM ARRAY
 	 function multiArray() {
          var a1 = new Array(2);

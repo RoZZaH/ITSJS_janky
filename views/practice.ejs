@@ -85,6 +85,26 @@
                 // add + subtract dates
                 ',' + daysUntilStart + ' days from now.' 
                 + '<br/>Lessons end on ' + lessonEndDate.toLocaleDateString('en-GB');
+            // comparison operator
+            /* < 3
+            if(hoursEntered < 3){
+                document.getElementById('practiceDetails').innerHTML += 
+                '<br/>You really should practice at least 3 hours a week to best retain what you learn.';
+            } */
+            if(hoursEntered <= 3){
+                document.getElementById('practiceDetails').innerHTML += 
+                '<br/>3 hours is just enough practice a week. Anything less and you may not retain skills.';
+            }
+            /* if(hoursEntered > 8){
+                document.getElementById('practiceDetails').innerHTML += 
+                '<br/>More than 8 hours a week for a beginner may be too many hours.';
+
+            } */
+           if(hoursEntered >= 8){
+                document.getElementById('practiceDetails').innerHTML += 
+                '<br/>8 hours or more a week may be too much for a beginner.';
+           }
+            
         // return value
         return alert(monthNames[today.getMonth()]);
         }
