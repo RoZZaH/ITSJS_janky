@@ -9,6 +9,8 @@
             <p id="practiceWeeks">&nbsp;</p>
             <!-- Date and time Object (Current date prev created) -->
              <p id="practiceDetails">&nbsp;</p>
+             <!-- WHILE LOOP lessons -->
+              <p id="lessonSchedule"><br />Lesson schedule:</p>
 
         </section>
     </section>
@@ -86,12 +88,44 @@
                 ',' + daysUntilStart + ' days from now.' 
                 + '<br/>Lessons end on ' + lessonEndDate.toLocaleDateString('en-GB');
         // return value
-        return alert(monthNames[today.getMonth()]);
+        //return alert(monthNames[today.getMonth()]);
+        // WHILE LOOP LESSON SCHEDULE
+        lessonSchedule();
         }
         catch(error)
         {
             alert("Error: " + error.description);
         }
+    }
+    // WHILE LOOP
+    function lessonSchedule(){
+        var lessonStartDate = new Date('October 5, 2026 06:00:00 PM');
+        var lessonEndDate = new Date(lessonStartDate);
+        var detailsSchedule = document.getElementById('lessonSchedule')
+        lessonEndDate.setDate(lessonEndDate.getDate() + 56); // break +56 // do +0 but at least 1 subsequent lesson //while + 56
+        // Break Loop
+        //var breakDate = new Date('November 20, 2026 12:00:00 AM'); // !, move the line above the if careful has to be a date a lesson will fall on
+        // Continue (i.e. Skip that week)
+        var breakDate = new Date('23 Novemeber, 2026 12:00:00 AM');
+        detailsSchedule.innerHTML = "<br/> First Lesson: " // Clear innerHTML if user updates hours was innerHTML+= and duplicating lesson schedule
+            + lessonStartDate.toLocaleDateString() + "<br/>Subsequent lessons: ";
+        /* DO WHILE => commented out
+        while(lessonStartDate < lessonEndDate){
+            lessonStartDate.setDate(lessonStartDate.getDate() + 7);
+            detailsSchedule.innerHTML += "<br/>" + lessonStartDate.toLocaleDateString();
+        } */
+        do {
+            // BREAK
+            lessonStartDate.setDate(lessonStartDate.getDate() + 7); // move this line
+            //if(lessonStartDate >= breakDate){
+                //break;
+              if(lessonStartDate.getDate() == breakDate.getDate()){
+                continue;
+            }
+            //DO
+            detailsSchedule.innerHTML += "<br/>" + lessonStartDate.toLocaleDateString();
+        }
+        while(lessonStartDate < lessonEndDate);
     }
 </script>
 <%- include("partials/footer.ejs") %>
