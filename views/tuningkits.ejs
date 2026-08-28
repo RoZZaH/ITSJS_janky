@@ -64,7 +64,8 @@
     //alert("This page is under construction. Please check back later for more information.");
 	 tuningList =["Tuning Lever", "Tuning Fork"]; // Initialized array
 	 fieldTotals = []; // declared but un-initialized array
-     function updateList() {
+     /* changed to show AND / OR
+	    function updateList() {
 		//tuningList.sort(); // sort array alphabetically; reenage for alert
         // document.getElementById('tuningList').innerHTML = tuningList;
 		/*
@@ -75,44 +76,8 @@
 		document.getElementById('tuningList').innerHTML += "</ul>";
 		// as previous
 		document.getElementById('tuningList').innerHTML += "<br /> A tuning lever and tuning fork is a must-have for any tuning kit.";
-		alert("The first item in this array is " + tuningList[0]); */
-		/* ELIF 
-		if(document.getElementById('wedgeMute').checked && document.getElementById('pappsMute').checked){
-			document.getElementById('tuningList').innerHTML= "You selected both mutes."
-		}else if(document.getElementById('wedgeMute').checked || document.getElementById('pappsMute').checked){
-			//Commented out for nested if (below) //document.getElementById('tuningList').innerHTML= "You selected one or more mutes."
-			if(document.getElementById('wedgeMute').checked){
-				document.getElementById('tuningList').innerHTML = "You selected the wedge mute."
-			} else {
-				document.getElementById('tuningList').innerHTML = "You selected the papps mute."
-			}
-		}else{
-			document.getElementById('tuningList').innerHTML = "";
-		}*/
-		// FOR LOOP
-		document.getElementById('tuningList').innerHTML = "<ul>";
-		
-		for (var i = 0; i < tuningList.length ; i ++){
-			document.getElementById('tuningList').innerHTML +=
-				"<li>" + tuningList[i] + "</li>";
-		}
-		document.getElementById('tuningList').innerHTML += "</ul>";
-		document.getElementById('tuningList').innerHTML +=
-			"<br/>A tuning lever and tuning fork is a must-have for any tuning kit."
-
+		alert("The first item in this array is " + tuningList[0]);
      }
-	 // FOR LOOP
-	 function toggleSelection(item) {
-         if (document.getElementById(item).checked)
-         {
-             tuningList.push(document.getElementById(item).title);
-         }
-         else
-         {
-             tuningList.splice(tuningList.indexOf(document.getElementById(item).title));
-         }
-     }
-
 	 // MUTLI DIM ARRAY
 	 function multiArray() {
          var a1 = new Array(2);

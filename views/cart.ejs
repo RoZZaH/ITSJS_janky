@@ -218,17 +218,18 @@
             document.getElementById(qty).value = newQty;
         }
         function openCheckOut(){ // no existing object => no parameter required
-            // IF statement condition in brackets, action to take in curly-brackets
             if(checkoutExists == false){
                 checkWin = window.open("checkout.htm", "", "width=300, height=300");
+                checkoutExists = true;
             }
-            checkoutExists = true;
+            // moved up checkoutExists = true;
         }
         function closeCheckOut(){
-            if(checkoutExists == true){
+            if(checkoutExists){ // if(checkoutExists == true){
             checkWin.close();
-            }
             checkoutExists = false;
+            }
+            // moved up checkoutExists = false;
         }
         function welcome(){
             yourName = prompt("Enter your name");
