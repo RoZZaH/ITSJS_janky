@@ -40,6 +40,12 @@ app.get("/jukebox", (req,res) =>
     res.render("jukebox.ejs");
 });
 
+app.get("/comparison", (req,res) =>
+{
+    res.render("comparison.ejs");
+});
+
+
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });

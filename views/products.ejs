@@ -5,7 +5,7 @@
 	        <h1>Products</h1>
 	        
 	        <section id="thumbnails">
-		        <article class="itemthumbnail">
+		     <!--   <article class="itemthumbnail">
 		        	<a href=""><img src="images/mandolin.jpg" alt="Mandolin" /></a>
 				</article>
 	        	
@@ -23,16 +23,40 @@
 
 	    	    <article class="itemthumbnail">
 					<a href=""><img src="images/musicbooks.jpg" alt="Music Books" /></a>
+				</article>-->
+
+	<!-- DOM onmouseover event -->				      
+	        <section id="thumbnails">
+		        <article class="itemthumbnail">
+		        	<a href="" onmouseover="mouseOverPic(mandolin);"><img src="images/mandolin.jpg" alt="Mandolin" /></a>
 				</article>
+	        	
+	    	    <article class="itemthumbnail">
+					<a href="" onmouseover="mouseOverPic(trombone);"><img src="images/Trombone.jpg" alt="Trombone" /></a>
+				</article>
+
+	    	    <article class="itemthumbnail">
+					<a href="" onmouseover="mouseOverPic(drum);"><img src="images/DRUM.jpg" alt="Drum" /></a>
+				</article>
+
+	    	    <article class="itemthumbnail">
+					<a href="" onmouseover="mouseOverPic(kazoo);"><img src="images/Kazoo.jpg" alt="Kazoo" /></a>
+				</article>
+
+	    	    <article class="itemthumbnail">
+					<a href="" onmouseover="mouseOverPic(musicbooks);"><img src="images/musicbooks.jpg" alt="Music Books" /></a>
+				</article>
+
 
 	<div class="clear"></div>
 			<hr />
 				<p>&nbsp;</p>
 				<div id="details">
-	        		  <img src="images/mandolin.jpg" alt="Mandolin" />
+					<!-- <img src="images/mandolin.jpg" alt="Mandolin" />-->
+	        		<img id="itemImage" src="images/mandolin.jpg" alt="Mandolin" />
 
     		      <article class="itemdetails">
-					<h2>Mandolin</h2>
+				<!---	<h2>Mandolin</h2>
 					<p>This is a mandolin. It is fun to play.</p>
 				  
 					  <h3>Specs:</h3>
@@ -40,7 +64,11 @@
 					  	<li>36" bow</li>	
 					  	<li>8 strings</li>	
 					  	<li>Solid oak construction</li>	
-					  </ul>
+					  </ul>-->
+				  
+				  <h2 id="itemName">F-Style Mandolin</h2>
+					<p id="itemDescription">The exuberant sound of a zealous Mandolin solo harkens the countryside of the Appalachians and effectively expresses the bittersweet melodies of yesteryear. The wood’s natural beauty is amplified by a high-gloss finish, while delivering a generously warm and rich sound.</p>
+                      <p id="itemPrice">350.00</p>
 				  </article>
 				</div>
 
@@ -53,7 +81,31 @@
 
 <script>
     /* product class in main.js */
-    var mandolin = new product("Mandolin", "36\"", 379.99);
-    var drum = new product("Drum", "32\"", 129.99);
+    //var mandolin = new product("Mandolin", "36\"", 379.99);
+    //var drum = new product("Drum", "32\"", 129.99);
+	// DOM onmouseover event
+	var mandolin = new product('F-Style Mandolin',
+        'The exuberant sound of a zealous Mandolin solo harkens the countryside of the Appalachians and effectively expresses the bittersweet melodies of yesteryear. The wood’s natural beauty is amplified by a high-gloss finish, while delivering a generously warm and rich sound.'
+        , 350.00, 'mandolin');
+    var trombone = new product('Student Trombone',
+        'With an exceptional design and outstanding craftsmanship, the enhanced durability of this model will result in years of musical enjoyment and offer any student the opportunity to develop a lifelong affiliation with music.   Designed for easy tone production and projection. Includes mouthpiece and a case.'
+        , 230.00, 'trombone');
+    var drum = new product('Red Floor Tom',
+        'Setting the standards for sound and value, this drum’s ability to resonate is a key factor in achieving an overwhelming performance.  Fitted with a birch shell and stainless steel hoops, this quality hardware comes in a variety of finishes. '
+        , 150.00, 'drum');
+    var kazoo = new product('Kazoo 3-Pack',
+        'The easiest of all instruments to learn and play, the affordability of kazoos makes outfitting the largest of music classes an easy task. Color selection may vary based on current inventory. '
+        , 3.95, 'kazoo');
+    var musicbooks = new product('College Prep Textbook Pack: Volume 3',
+        'This collection of textbooks will prepare any aspiring music major for their third and fourth years of study, focusing on the Romantic and Post-Tonal eras of music, instrumentation and orchestration techniques, as well as current electronic and computer-generated music and recording methods. '
+        , 340.00, 'musicbooks');
+    
+    function mouseOverPic(product) {
+        document.getElementById('itemImage').src = "images/" + product.imgsrc + ".jpg";
+        document.getElementById('itemName').innerHTML = product.item;
+        document.getElementById('itemDescription').innerHTML = product.description;
+        document.getElementById('itemPrice').innerHTML = product.price.toFixed(2);
+    }
+
 </script>
 <%- include("partials/footer.ejs") %>

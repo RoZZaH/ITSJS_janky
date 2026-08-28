@@ -1,7 +1,6 @@
 <%- include("partials/header.ejs") %>
 
-<h1>Shopping Cart</h1>
-
+        <h1>Shopping Cart</h1>
         <!-- var string incMsg-->
         <script>document.write(incMsg);</script>
 	        
@@ -65,7 +64,8 @@
 
                     <div class="itemquantity">
                        <p>
-                            <input type="text" value="1" id="drumqty"> <br/>
+                            <input type="text" value="1" id="drumqty"
+                                onkeydown="javascript: alert('It may easier to use buttons to change this field.'); // has to be in focus"> <br/>
                             <button id="manqtyadd" onclick="addOne('drumqty');">+</button>
                             <button id="manqtysubtract" onclick="minusOne('drumqty');">-</button>  
                             <button id="manqtyzero" onclick="javascript: document.getElementById('drumqty').value = null; //now null from value=0">Clear</button>
@@ -140,7 +140,11 @@
 
                     <div class="order_buttons">
                         <p><input type="button" class="buttons" value="Update Cart"
-                            onclick="javascript: document.getElementById('subtotal').innerHTML // Document is an OBJECT, subtotal is a property of a html ELEMENT                            =
+                             
+                            onmouseout="javascript: document.getElementById('cartMsg').innerHTML = 
+                            'Click the Update cart button to get the latest order total.';"
+
+                            onclick="javascript: document.getElementById('subtotal').innerHTML // Document is an OBJECT, subtotal is a property of a html ELEMENT =
                             // parseFloat most common data conversion INPUT field, elements are actually OBJECTs
                             // typeof(document.getElementById('mantotal').innerHTML) = object
                             = parseFloat(document.getElementById('mantotal').innerHTML) 
@@ -213,15 +217,17 @@
             if (qty == null){
                 qty = 5;
             } else {
-                newQty += 5; //qty local scope not available in console
+                newQty += 5; //qty local scope => not available in console
             }
             document.getElementById(qty).value = newQty;
         }
         function openCheckOut(){ // no existing object => no parameter required
             // IF statement condition in brackets, action to take in curly-brackets
             if(!checkoutExists){ // if(checkoutExists != true){ // if(checkoutExists == false){
-                checkWin = window.open("checkout.htm", "", "width=300, height=300");
-                checkoutExists = true;
+                checkWin = window.open("checkout.htm", "", "width=300, height=300, status=no");//"width=300, height=300"); 
+                checkoutExists = true;  //Main props of Window Object ^ url, name, specs
+                // document.write
+                checkWin.document.write("<p>This document is current as of " + new Date() + "</p>");
             }
             // moved up checkoutExists = true;
         }

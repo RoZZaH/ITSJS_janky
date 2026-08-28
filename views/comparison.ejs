@@ -1,0 +1,62 @@
+<%- include("partials/header.ejs") %>
+
+
+    <h1>Comparisons</h1>
+	        
+            <input type="button" class="buttons" value="Get Images" onclick="getImages();"/>
+            <input type="button" class="buttons" value="Get Social Classes" onclick="getClasses();"/>
+            <input type="button" class="buttons" value="Change Heading" onclick="setAltHeadingClass();"/>
+            <input type="button" class="buttons" value="Create Element" onclick="addConstructionMsg();"/>
+            <!-- event listener-->
+             <input type="button" id="getDate" value="Get the current date" class="buttons"/>
+            <p id="output">Output:</p>
+      
+    
+	   </section>
+   </section><!-- Begin Footer -->
+<script>
+        function getImages() {
+            var imgList = document.getElementsByTagName("img");
+            for (var i = 0; i < imgList.length; i++) {
+                document.getElementById('output').innerHTML += "<br />" + imgList[i].src;
+            }
+        }
+
+        function getClasses() {
+            var classList = document.getElementsByClassName("social");
+                document.getElementById('output').innerHTML += "<br />" + classList.length;
+        }
+
+        function setAltHeadingClass() {
+            document.getElementsByTagName("h1")[0].setAttribute("class", "altheading");
+        }
+
+        function addConstructionMsg() {
+            var constructionP = document.createElement("p");
+            var constructionText = document.createTextNode("This page is under construction. " +
+                "We're not actually comparing instruments right now.");
+            constructionP.appendChild(constructionText);
+            document.getElementById('sitelogo').appendChild(constructionP);
+        }
+
+        // event listener
+        var el = document.getElementById("getDate");
+        el.addEventListener("click", getCurrentDate, false);
+
+        function getCurrentDate() {
+            var currentDate = new Date();
+            document.getElementById("output").innerHTML = currentDate; 
+        }
+        /*
+        function() {
+            var currentDate = new Date();
+            document.getElementById("output").innerHTML += "<br />Current Date: " + currentDate; 
+        } */
+     
+        
+    </script>
+
+
+
+
+<%- include("partials/footer.ejs") %>
